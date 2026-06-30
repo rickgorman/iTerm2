@@ -10,6 +10,7 @@
 #import "SolidColorView.h"
 #import "VT100GridTypes.h"
 
+@class iTermEdgeNotePadView;
 @class iTermImageView;
 @class iTermRootTerminalView;
 @class iTermStatusBarViewController;
@@ -20,6 +21,7 @@
 @protocol iTermToolbeltViewDelegate;
 @protocol PSMTabBarControlDelegate;
 @protocol PSMPUAFontProvider;
+@class PTYSession;
 @class PTYTabView;
 
 @protocol iTermRootTerminalViewDelegate<iTermTabBarControlViewDelegate, iTermSwipeHandler>
@@ -100,6 +102,9 @@ extern const NSInteger iTermRootTerminalViewWindowNumberLabelWidth;
 // Should the toolbelt be visible?
 @property(nonatomic) BOOL shouldShowToolbelt;
 
+// Right-edge slide-out notepad. Always present; collapses to a thin strip when inactive.
+@property(nonatomic, readonly) iTermEdgeNotePadView *edgeNotePad;
+
 // How wide the toolbelt should be. User may drag it to change.
 // ALWAYS USE THE FLOOR OF THIS VALUE!
 @property(nonatomic) CGFloat toolbeltWidth;
@@ -162,5 +167,8 @@ extern const NSInteger iTermRootTerminalViewWindowNumberLabelWidth;
 - (void)setCurrentSessionAlpha:(CGFloat)alpha;
 - (void)updateProxyIcon;
 - (CGFloat)compactProxyIconWidthIncludingMargin;
+
+// Call when the active session changes so the notepad loads the session's text.
+- (void)updateEdgeNotePadForSession:(nullable PTYSession *)session;
 
 @end

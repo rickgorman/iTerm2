@@ -384,6 +384,8 @@ backgroundColor:(nullable NSColor *)backgroundColor;
 @property(nonatomic, assign) BOOL locked;
 // Floating session note model.
 @property(nonatomic, retain, nullable) iTermSessionNoteModel *sessionNoteModel;
+// Plain-text note shown in the right-edge slide-out notepad.
+@property(nonatomic, copy, nullable) NSString *edgeNoteText;
 // This comes from prefs and is kept up to date.
 @property(nonatomic, readonly) BOOL alertOnMarksinOffscreenSessions;
 @property(nonatomic, copy, nullable) NSColor *tabColor;

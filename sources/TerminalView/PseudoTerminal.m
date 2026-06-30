@@ -4715,6 +4715,7 @@ hidingToolbeltShouldResizeWindow:(BOOL)hidingToolbeltShouldResizeWindow
         [[NSNotificationCenter defaultCenter] postNotificationName:iTermSessionBecameKey
                                                             object:[self currentSession]
                                                           userInfo:nil];
+        [_contentView updateEdgeNotePadForSession:[self currentSession]];
     } else {
         PtyLog(@"There is no current session to make the first responder");
     }
@@ -6955,6 +6956,7 @@ hidingToolbeltShouldResizeWindow:(BOOL)hidingToolbeltShouldResizeWindow
                                                         object:[[tabViewItem identifier] activeSession]];
 
     PTYSession *activeSession = [self currentSession];
+    [_contentView updateEdgeNotePadForSession:activeSession];
     for (PTYSession *s in [self allSessions]) {
         [s setFocused:(s == activeSession)];
     }
