@@ -9,6 +9,7 @@
 #import "iTermRootTerminalView.h"
 
 #import "DebugLogging.h"
+#import "iTermEdgeNotePadView.h"
 #import "iTermLayoutCalculator.h"
 
 #import "NSAppearance+iTerm.h"
@@ -36,6 +37,7 @@
 #import "iTermTabBarControlView.h"
 #import "iTermToolbeltView.h"
 #import "iTermUserDefaults.h"
+#import "PTYSession.h"
 #import "iTermWindowShortcutLabelTitlebarAccessoryViewController.h"
 #import "iTermWindowSizeView.h"
 
@@ -62,6 +64,7 @@ typedef struct {
 } iTermDecorationHeights;
 
 @interface iTermRootTerminalView()<
+    iTermEdgeNotePadViewDelegate,
     iTermTabBarControlViewDelegate,
     iTermDragHandleViewDelegate,
     iTermGenericStatusBarContainer,
@@ -72,6 +75,7 @@ typedef struct {
 @property(nonatomic, strong) SolidColorView *divisionView;
 @property(nonatomic, strong) iTermToolbeltView *toolbelt;
 @property(nonatomic, strong) iTermDragHandleView *verticalTabBarDragHandle;
+@property(nonatomic, strong) iTermEdgeNotePadView *edgeNotePad;
 
 @end
 
@@ -253,6 +257,12 @@ NS_CLASS_AVAILABLE_MAC(10_14)
         _toolbelt.autoresizingMask = (NSViewMinXMargin | NSViewHeightSizable);
         [self addSubview:_toolbelt];
         [self updateToolbeltForWindow:nil];
+
+        // Edge notepad: initially positioned; sits above all content.
+        _edgeNotePad = [[iTermEdgeNotePadView alloc] initWithFrame:NSZeroRect];
+        _edgeNotePad.delegate = self;
+        [self addSubview:_edgeNotePad positioned:NSWindowAbove relativeTo:nil];
+        [self positionEdgeNotePadInBounds:self.bounds];
 
         _windowNumberLabel = [NSTextField newLabelStyledTextField];
         if (@available(macOS 10.16, *)) {
@@ -1669,6 +1679,41 @@ static NSColor *iTermWindowBorderColorFromSetting(NSString *setting) {
     }
     DLog(@"After:\n%@", [self iterm_recursiveDescription]);
     [self.delegate rootTerminalViewDidLayoutSubviews];
+
+    // Re-anchor the edge notepad to the right side after every layout pass.
+    [self positionEdgeNotePadInBounds:self.bounds];
+}
+
+#pragma mark - Edge Notepad
+
+- (void)positionEdgeNotePadInBounds:(NSRect)bounds {
+    if (!_edgeNotePad) {
+        return;
+    }
+    [_edgeNotePad repositionInParentBounds:bounds];
+}
+
+- (void)updateEdgeNotePadForSession:(PTYSession *)session {
+    [_edgeNotePad collapseImmediately];
+    [_edgeNotePad loadText:session.edgeNoteText];
+}
+
+#pragma mark - iTermEdgeNotePadViewDelegate
+
+- (void)edgeNotePadTextDidChange:(NSString *)text {
+    // Walk up through tab view to find the active session and store the text.
+    // We use the same pattern as -currentSession in PseudoTerminal.
+    NSTabViewItem *item = _tabView.selectedTabViewItem;
+    if (!item) {
+        return;
+    }
+    // The tab identifier is a PTYTab; ask it for the active session.
+    id tab = item.identifier;
+    if (![tab respondsToSelector:@selector(activeSession)]) {
+        return;
+    }
+    PTYSession *session = [tab activeSession];
+    session.edgeNoteText = text;
 }
 
 - (CGFloat)minimumTabBarWidth {

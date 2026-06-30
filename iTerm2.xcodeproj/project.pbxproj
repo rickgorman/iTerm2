@@ -5455,7 +5455,8 @@
 		FD34D15329745082B47FF48A /* InlineChatToolbarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D24FA729C97DC10CC13FB8C /* InlineChatToolbarView.swift */; };
 		FDEC84030653ADA8F94F464D /* OrchestratorDispatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A289859EF5CE3EC1C14E85F4 /* OrchestratorDispatcher.swift */; };
 		FE12FC00AADEA00D04DE5D07 /* WorkgroupIntrospection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DD8FF2B2AC39B0DDA9E1724 /* WorkgroupIntrospection.swift */; };
-/* End PBXBuildFile section */
+		2F220049CD724C0199012FD7 /* iTermEdgeNotePadView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4FE01085CF2F4DAC8822BE8B /* iTermEdgeNotePadView.m */; };
+		/* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		1D6ED85419AEA20D005A7799 /* PBXContainerItemProxy */ = {
@@ -9733,7 +9734,9 @@
 		FBF17846F1849487090265E0 /* AIBackslashEscapes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AIBackslashEscapes.swift; sourceTree = "<group>"; };
 		FC3C8D1807D495D39ED10205 /* iTermWorkgroupsEditingViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = iTermWorkgroupsEditingViewController.swift; sourceTree = "<group>"; };
 		FD3AD5633442A7E32AF367B3 /* iTermGitFileStatus+Diffable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "iTermGitFileStatus+Diffable.swift"; sourceTree = "<group>"; };
-/* End PBXFileReference section */
+		4347D6CD7CAC4F46A1397DCF /* iTermEdgeNotePadView.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = iTermEdgeNotePadView.h; sourceTree = "<group>"; };
+		4FE01085CF2F4DAC8822BE8B /* iTermEdgeNotePadView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = iTermEdgeNotePadView.m; sourceTree = "<group>"; };
+		/* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		9C0F690213C696BCC28C2EDF /* PerformanceTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = PerformanceTests; sourceTree = "<group>"; };
@@ -10049,6 +10052,7 @@
 				A62A7A7A2F988943007CAA0B /* Services */,
 				A672CC922F984CB200EAC0FB /* SessionCreation */,
 				A6CD8B5E2F98481B003EA0C1 /* SessionIcons */,
+				63D7C87459C4447FB77D1D4C /* NotePad */,
 				A62A77AA2F9877A8007CAA0B /* SessionNotes */,
 				A6B14FF42F9852CB006C7417 /* Settings */,
 				A6CD8B552F9844FC003EA0C1 /* Sharing */,
@@ -11588,6 +11592,15 @@
 				80A64098B399CE71B981E2C7 /* iTermRenderingComparer.swift */,
 			);
 			path = Devtools;
+			sourceTree = "<group>";
+		};
+		63D7C87459C4447FB77D1D4C /* NotePad */ = {
+			isa = PBXGroup;
+			children = (
+				4347D6CD7CAC4F46A1397DCF /* iTermEdgeNotePadView.h */,
+				4FE01085CF2F4DAC8822BE8B /* iTermEdgeNotePadView.m */,
+			);
+			path = NotePad;
 			sourceTree = "<group>";
 		};
 		A62A77AA2F9877A8007CAA0B /* SessionNotes */ = {
@@ -21562,6 +21575,7 @@
 				8E9796208C12DD69744D3606 /* iTermLocatedString+ScreenCharArray.swift in Sources */,
 				D7391EB323E94EAC34943C01 /* iTermOptionalPathRecognizer.swift in Sources */,
 				A9921A948B70F521BD2B14B0 /* SessionNoteModel.swift in Sources */,
+				2F220049CD724C0199012FD7 /* iTermEdgeNotePadView.m in Sources */,
 				AA5D2BB2D31EDEA4C68D4C3D /* SessionNoteView.swift in Sources */,
 				70F805A3A750CCB540F58C9A /* MovePaneController+API.swift in Sources */,
 				735B3770025197D62DB3DE9E /* MoveSessionBuiltInFunctions.swift in Sources */,

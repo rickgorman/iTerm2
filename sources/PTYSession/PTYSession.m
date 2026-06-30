@@ -329,6 +329,7 @@ static NSString *const SESSION_ARRANGEMENT_TIMESTAMP_BASELINE = @"Timestamp Base
 static NSString *const SESSION_ARRANGEMENT_BROWSER_TARGET = @"Browser Target";  // String
 static NSString *const SESSION_ARRANGEMENT_TAB_STATUS = @"Tab Status";  // NSDictionary
 static NSString *const SESSION_ARRANGEMENT_SESSION_NOTE = @"Session Note";  // NSDictionary (graph-encoded)
+static NSString *const SESSION_ARRANGEMENT_EDGE_NOTE_TEXT = @"Edge Note Text";  // NSString
 static NSString *const SESSION_ARRANGEMENT_CLIPPINGS = @"Clippings";  // NSArray<NSDictionary<NSString *, NSString *> *>, see PTYSessionClipping. Belongs to the leader of the peer group.
 static NSString *const SESSION_ARRANGEMENT_CLIPPINGS_VISIBLE = @"Clippings Visible";  // BOOL
 static NSString *const SESSION_ARRANGEMENT_CLIPPINGS_ARCHIVE = @"Clippings Archive";  // NSArray<NSArray<NSDictionary<NSString *, NSString *> *> *>, oldest first.
@@ -1238,6 +1239,7 @@ ITERM_WEAKLY_REFERENCEABLE
     [_bindings release];
     [_apsContext release];
     [_sessionNoteModel release];
+    [_edgeNoteText release];
     [_swiftState release];
 
     [super dealloc];
@@ -1734,6 +1736,10 @@ ITERM_WEAKLY_REFERENCEABLE
     NSDictionary *sessionNoteDict = [NSDictionary castFrom:arrangement[SESSION_ARRANGEMENT_SESSION_NOTE]];
     if (sessionNoteDict) {
         aSession.sessionNoteModel = [iTermSessionNoteModel fromArrangement:sessionNoteDict];
+    }
+    NSString *edgeNoteText = [NSString castFrom:arrangement[SESSION_ARRANGEMENT_EDGE_NOTE_TEXT]];
+    if (edgeNoteText) {
+        aSession.edgeNoteText = edgeNoteText;
     }
     if (didRestoreContents && attachedToServer) {
         if (arrangement[SESSION_ARRANGEMENT_ALERT_ON_NEXT_MARK]) {
@@ -6852,6 +6858,9 @@ webViewConfiguration:(WKWebViewConfiguration *)webViewConfiguration
                 [_sessionNoteModel encodeWithAdapter:encoder];
                 return YES;
             }];
+        }
+        if (_edgeNoteText.length > 0) {
+            result[SESSION_ARRANGEMENT_EDGE_NOTE_TEXT] = _edgeNoteText;
         }
     }
     return YES;
